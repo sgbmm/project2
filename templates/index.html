@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card p-4 shadow-sm mx-auto text-center" style="max-width: 500px;">
+    <h3>Привет, {{ current_user.username }}!</h3>
+
+    {% if total >= current_user.daily_norm %}
+    <div class="alert alert-success mt-3 shadow-sm">
+        🎉 <b>молодец, дневная норма воды выпита</b>
+    </div>
+    {% endif %}
+
+    <h1 class="display-4 text-primary mt-3">{{ total }} мл</h1>
+    <p>Цель: {{ current_user.daily_norm }} мл</p>
+
+    <div class="d-flex gap-2 justify-content-center mt-3">
+        <button onclick="sendWater(250)" class="btn btn-primary">+250 мл</button>
+        <button onclick="sendWater(500)" class="btn btn-primary">+500 мл</button>
+    </div>
+    <hr>
+    <a href="/logout" class="text-danger">Выйти</a>
+</div>
+<script>
+async function sendWater(ml) {
+    await fetch('/api/add', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({amount: ml})
+    });
+    location.reload();
+}
+</script>
+{% endblock %}
